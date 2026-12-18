@@ -1,6 +1,8 @@
 console-runner (1.4.4) trixie; urgency=medium
 
   * Target Debian trixie: debhelper compat 13, Standards-Version 4.7.2.
+  * Rename the errno parameter in Fixes.vapi. errno is a C macro, so the
+    generated function took a pointer, which GCC 14 rejects.
 
  -- Project516 <138796702+Project516@users.noreply.github.com>  Fri, 18 Dec 2026 15:24:12 -0600
 
