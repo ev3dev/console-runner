@@ -12,6 +12,4 @@ permissions:
 jobs:
   package:
     uses: ev3dev/.github/.github/workflows/debian-package.yml@v1
-    with:
-      check-cmake-version: true
     secrets: inherit
