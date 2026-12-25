@@ -1,0 +1,15 @@
+name: Package
+
+on:
+  push:
+    branches: [ev3dev-trixie]
+    tags: ['ev3dev-trixie/*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    uses: ev3dev/.github/.github/workflows/debian-package.yml@v1
+    secrets: inherit
