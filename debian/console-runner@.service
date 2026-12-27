@@ -1,0 +1,18 @@
+[Unit]
+Description=Console runner for robot
+# PAMName= opens a login session, and logind manages those.
+After=systemd-logind.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/conrun-server
+User=robot
+StandardInput=tty-fail
+StandardOutput=tty
+StandardError=journal
+TTYPath=/dev/%i
+PAMName=console-runner
+Nice=-10
+
+[Install]
+WantedBy=multi-user.target

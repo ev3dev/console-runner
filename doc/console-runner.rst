@@ -110,56 +110,18 @@ D-BUS
 =====
 
 **console-runner** uses the system bus because it is normally used in situations
-where there is no session for the user. Because of this, you must create a
-configuration file to give users permission to use **console-runner**.
-
-Here is an example::
-
-    <!DOCTYPE busconfig PUBLIC
-        "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
-        "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
-
-    <busconfig>
-        <policy user="myname">
-            <allow own="org.ev3dev.ConsoleRunner"/>
-            <allow send_type="method_call"/>
-        </policy>
-    </busconfig>
-
-Replace ``myname`` with your user name and save the file as
-``/etc/dbus-1/system.d/org.ev3dev.ConsoleRunner.conf``. Then you will be
-able to use **console-runner** with your user account.
+where there is no session for the user. The configuration in
+``/usr/share/dbus-1/system.d/org.ev3dev.ConsoleRunner.conf`` gives the ``robot``
+user permission to use it.
 
 
 AUTOMATION
 ==========
 
-Here is an example systemd service that will essentially automatically log in
-and run **conrun-server** using your user account::
+**conrun-server** can run as a systemd service for the ``robot`` user. The
+service needs the name of a virtual console. ev3dev uses ``tty5``::
 
-    [Unit]
-    Description=Console runner for myname
+    systemctl enable --now console-runner@tty5.service
 
-    [Service]
-    Type=simple
-    ExecStartPre=+/bin/chown myname /dev/%i
-    ExecStart=/usr/bin/conrun-server
-    ExecStopPost=+/bin/chown root /dev/%i
-    User=myname
-    StandardInput=tty-fail
-    StandardOutput=tty
-    StandardError=journal
-    TTYPath=/dev/%i
-
-    [Install]
-    WantedBy=multi-user.target
-
-Replace ``myname`` with your user name and save this as
-``/etc/systemd/system/console-run@.service``. Then, as root, run::
-
-    systemctl daemon-reload
-    systemctl enable console-run@tty5.service
-    systemctl start console-run@tty5.service
-
-This will start **conrun-server** on ``tty5`` and also make is so that it starts
-automatically at boot.
+This starts **conrun-server** on ``tty5`` and also makes it start automatically
+at boot.
