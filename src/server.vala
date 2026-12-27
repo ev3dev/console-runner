@@ -91,17 +91,17 @@ public class ConsoleRunnerServer : Object {
 
             // setup pipes
             if (pipe_stdin) {
-                launcher.take_stdin_fd (stdin_stream.get_fd ());
+                launcher.take_stdin_fd (Posix.dup (stdin_stream.get_fd ()));
                 Posix.tcgetattr (stdin_stream.get_fd (), out pipe_termios);
             }
             else {
                 launcher.set_flags (SubprocessFlags.STDIN_INHERIT);
             }
             if (pipe_stdout) {
-                launcher.take_stdout_fd (stdout_stream.get_fd ());
+                launcher.take_stdout_fd (Posix.dup (stdout_stream.get_fd ()));
             }
             if (pipe_stderr) {
-                launcher.take_stderr_fd (stderr_stream.get_fd ());
+                launcher.take_stderr_fd (Posix.dup (stderr_stream.get_fd ()));
             }
 
             // put the child process in it's own process group
