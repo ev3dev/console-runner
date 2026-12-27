@@ -1,3 +1,15 @@
+console-runner (1.4.5) trixie; urgency=medium
+
+  [ Project516 ]
+  * Fix closing the file descriptors of piped programs twice.
+
+  [ David Lechner ]
+  * Add the systemd service and the D-Bus configuration from the ev3dev image.
+  * Start the service after systemd-logind, so that it always gets a login
+    session.
+
+ -- David Lechner <david@lechnology.com>  Sun, 27 Dec 2026 15:26:15 -0600
+
 console-runner (1.4.4) trixie; urgency=medium
 
   * Target Debian trixie: debhelper compat 13, Standards-Version 4.7.2.
